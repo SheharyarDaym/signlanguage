@@ -1,0 +1,309 @@
+<!-- ===== LANDING OVERLAY ===== -->
+<div class="landing-overlay" [class.slide-up]="translatorVisible">
+
+  <!-- Ambient background -->
+  <div class="landing-glow-orb orb-1"></div>
+  <div class="landing-glow-orb orb-2"></div>
+  <div class="landing-glow-orb orb-3"></div>
+  <div class="grid-overlay"></div>
+
+  <!-- Scrollable page -->
+  <div class="landing-page">
+
+    <!-- ── HERO ── -->
+    <section class="hero-section">
+      <div class="fyp-badge">
+        <span class="badge-dot"></span>
+        Final Year Project — BSCS 2025
+      </div>
+
+      <h1 class="landing-title">
+        Pakistan Sign Language
+        <span class="title-highlight">Translator</span>
+      </h1>
+
+      <p class="landing-subtitle">
+        AI-powered real-time translation from Urdu text to Pakistan Sign Language animations.
+        Breaking communication barriers, one sign at a time.
+      </p>
+
+      <div class="hero-actions">
+        <button class="cta-button" (click)="startTranslating()">
+          <span class="cta-text">Start Translating</span>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+            <path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </button>
+        <a class="guide-link" href="#guide">
+          How it works
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+            <path d="M12 5v14M5 12l7 7 7-7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </a>
+      </div>
+
+      <div class="feature-chips">
+        <div class="chip">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2zm0 18a8 8 0 1 1 8-8 8 8 0 0 1-8 8zm-1-5h2v2h-2zm0-8h2v6h-2z" fill="currentColor"/></svg>
+          AI-Powered
+        </div>
+        <div class="chip">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+          Pakistan Sign Language
+        </div>
+        <div class="chip">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+          Real-time Animation
+        </div>
+        <div class="chip">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="2"/><path d="M12 6v6l4 2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          Instant Results
+        </div>
+      </div>
+
+      <!-- Team -->
+      <div class="team-section">
+        <span class="team-label">Developed by</span>
+        <div class="team-grid">
+          <div class="team-card">
+            <div class="member-avatar">RA</div>
+            <span class="member-name">Rafay Ahmad Hussain</span>
+          </div>
+          <div class="team-card">
+            <div class="member-avatar">AB</div>
+            <span class="member-name">Ali Bakht Jafry</span>
+          </div>
+          <div class="team-card">
+            <div class="member-avatar">SK</div>
+            <span class="member-name">Sheharyar Khan Daym</span>
+          </div>
+          <div class="team-card">
+            <div class="member-avatar">UA</div>
+            <span class="member-name">Umer Anwar</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="scroll-hint">
+        <span>Scroll to learn how it works</span>
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+          <path d="M12 5v14M5 12l7 7 7-7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+    </section>
+
+    <!-- ── HOW TO USE GUIDE ── -->
+    <section class="guide-section" id="guide">
+      <div class="guide-header">
+        <div class="section-badge">User Guide</div>
+        <h2 class="guide-title">How to Use the Translator</h2>
+        <p class="guide-subtitle">Follow these simple steps to translate Urdu text into Pakistan Sign Language animations.</p>
+      </div>
+
+      <div class="steps-container">
+
+        <div class="step-card">
+          <div class="step-number">01</div>
+          <div class="step-icon">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none">
+              <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <div class="step-content">
+            <h3>Enter Urdu Text</h3>
+            <p>Type or paste any Urdu sentence into the input panel on the left side. The translator accepts standard Urdu script (Nastaliq). You can write phrases like <span class="code-example">میں آپ سے ملنا چاہتا ہوں</span></p>
+          </div>
+          <div class="step-connector"></div>
+        </div>
+
+        <div class="step-card">
+          <div class="step-number">02</div>
+          <div class="step-icon">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none">
+              <circle cx="11" cy="11" r="8" stroke="currentColor" stroke-width="2"/>
+              <path d="M21 21l-4.35-4.35" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <div class="step-content">
+            <h3>AI Processes Your Input</h3>
+            <p>Our AI model analyzes the Urdu text, breaks it into individual words and maps each word to its corresponding Pakistan Sign Language (PSL) sign using a trained deep-learning model.</p>
+          </div>
+          <div class="step-connector"></div>
+        </div>
+
+        <div class="step-card">
+          <div class="step-number">03</div>
+          <div class="step-icon">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none">
+              <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+              <circle cx="9" cy="7" r="4" stroke="currentColor" stroke-width="2"/>
+              <path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <div class="step-content">
+            <h3>Pose Skeleton is Generated</h3>
+            <p>For each recognized sign, the system generates a 3D human pose skeleton — a stick-figure model showing the exact hand shapes, finger positions, and body movements used in PSL.</p>
+          </div>
+          <div class="step-connector"></div>
+        </div>
+
+        <div class="step-card">
+          <div class="step-number">04</div>
+          <div class="step-icon">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none">
+              <polygon points="5 3 19 12 5 21 5 3" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <div class="step-content">
+            <h3>Watch the Animation</h3>
+            <p>The pose skeletons are stitched together into a smooth, continuous animation that plays in the output panel on the right. Watch the virtual signer perform your translated sentence in real time.</p>
+          </div>
+          <div class="step-connector"></div>
+        </div>
+
+        <div class="step-card">
+          <div class="step-number">05</div>
+          <div class="step-icon">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none">
+              <polyline points="23 6 13.5 15.5 8.5 10.5 1 18" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              <polyline points="17 6 23 6 23 12" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <div class="step-content">
+            <h3>Adjust Speed &amp; Replay</h3>
+            <p>Use the playback controls below the animation to pause, rewind, or change playback speed. You can replay any sign as many times as needed to study the hand movements carefully.</p>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Tips box -->
+      <div class="tips-box">
+        <div class="tips-header">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+            <circle cx="12" cy="12" r="10" stroke="#4ADE80" stroke-width="2"/>
+            <line x1="12" y1="8" x2="12" y2="12" stroke="#4ADE80" stroke-width="2" stroke-linecap="round"/>
+            <line x1="12" y1="16" x2="12.01" y2="16" stroke="#4ADE80" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+          <span>Pro Tips</span>
+        </div>
+        <ul class="tips-list">
+          <li>Keep sentences <strong>short and simple</strong> for the most accurate translation.</li>
+          <li>Use <strong>standard Urdu vocabulary</strong> — avoid slang or very regional words.</li>
+          <li>The system works best with <strong>complete sentences</strong> rather than single letters.</li>
+          <li>If a word is not recognized, try a <strong>synonym</strong> or simpler phrasing.</li>
+        </ul>
+      </div>
+
+      <!-- Final CTA -->
+      <div class="guide-cta">
+        <button class="cta-button" (click)="startTranslating()">
+          <span>Open the Translator</span>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+            <path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </button>
+      </div>
+    </section>
+
+  </div><!-- /landing-page -->
+</div>
+
+<!-- ===== TRANSLATOR INTERFACE ===== -->
+<ion-content [fullscreen]="true">
+  <div class="app-wrapper">
+
+    <!-- Top Nav Bar -->
+    <div class="app-nav">
+      <button class="back-button" (click)="goBack()">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+          <path d="M19 12H5M12 19l-7-7 7-7" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        Home
+      </button>
+      <div class="app-brand">
+        <div class="brand-text">
+          <span class="brand-name">PSL Translator</span>
+          <span class="brand-sub">Pakistan Sign Language</span>
+        </div>
+      </div>
+      <div class="nav-right">
+        <div class="nav-badge">Final Year Project</div>
+        <button class="finish-button" (click)="finish()">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none">
+            <polyline points="20 6 9 17 4 12" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          Finish Session
+        </button>
+      </div>
+    </div>
+
+    <!-- Main Translator Card -->
+    <app-drop-pose-file>
+      <div class="translator-card">
+
+        <!-- Language Header Bar -->
+        <div class="language-bar">
+          <app-language-selectors />
+        </div>
+
+        <!-- Translation Panels -->
+        <div class="panels">
+          <app-spoken-to-signed />
+        </div>
+
+      </div>
+    </app-drop-pose-file>
+
+    <!-- Footer -->
+    <div class="app-footer">
+      <span>Pakistan Sign Language Translator · Final Year Project</span>
+    </div>
+
+    <!-- ===== THANK YOU OVERLAY ===== -->
+    @if (finished) {
+      <div class="thankyou-overlay">
+        <div class="thankyou-glow orb-a"></div>
+        <div class="thankyou-glow orb-b"></div>
+
+        <div class="thankyou-card">
+          <!-- Checkmark icon -->
+          <div class="check-ring">
+            <svg width="36" height="36" viewBox="0 0 24 24" fill="none">
+              <polyline points="20 6 9 17 4 12" stroke="#4ADE80" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+
+          <h2 class="ty-title">Thank You!</h2>
+          <p class="ty-subtitle">
+            We hope the Pakistan Sign Language Translator was helpful.<br/>
+            Your session has been completed successfully.
+          </p>
+
+          <div class="ty-divider"></div>
+
+          <div class="ty-team">
+            <span class="ty-team-label">Presented by</span>
+            <div class="ty-members">
+              <span>Rafay Ahmad Hussain</span>
+              <span>Ali Bakht Jafry</span>
+              <span>Sheharyar Khan Daym</span>
+              <span>Umer Anwar</span>
+            </div>
+            <span class="ty-fyp">Final Year Project · BSCS 2025</span>
+          </div>
+
+          <button class="start-again-button" (click)="startAgain()">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none">
+              <polyline points="1 4 1 10 7 10" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M3.51 15a9 9 0 1 0 .49-4.5" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            Start Again
+          </button>
+        </div>
+      </div>
+    }
+
+  </div>
+</ion-content>

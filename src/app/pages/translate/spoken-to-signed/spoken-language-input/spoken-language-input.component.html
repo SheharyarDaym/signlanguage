@@ -1,0 +1,46 @@
+@if (!isMobile) {
+  <div class="translation-text">
+    <label id="spoken-language-label">{{ 'translate.spoken-to-signed.text' | transloco }}</label>
+    <span class="panel-label">Enter Urdu Text</span>
+    <app-desktop-textarea dir="auto" [textControl]="text" [maxLength]="maxTextLength" [lang]="spokenLanguage" />
+    <div id="suggestions" *transloco="let t; read: 'translate.suggestions'">
+      @if (detectedLanguage && detectedLanguage !== spokenLanguage) {
+        <ion-icon name="sparkles" color="primary" />
+        {{ t('translate-from') }}:
+        <a (click)="setDetectedLanguage()">{{ 'languages.' + detectedLanguage | transloco }}</a>
+      }
+      @if (normalizedText$ | async; as normalizedText) {
+        <ion-icon name="sparkles" color="primary" />
+        {{ t('did-you-mean') }}:
+        <a (click)="setText(normalizedText)">{{ normalizedText }}</a>
+      }
+    </div>
+    <button class="retranslate-btn" (click)="forceRetranslate()" title="Re-translate">
+      <ion-icon name="refresh-outline" />
+    </button>
+  </div>
+}
+@if (isMobile) {
+  <ion-toolbar appKeyboardFlying>
+    <ion-buttons slot="start">
+      <ion-button disabled>
+        <ion-icon slot="icon-only" name="add-outline" color="primary" />
+      </ion-button>
+    </ion-buttons>
+    <ion-textarea
+      id="mobile"
+      autoGrow
+      rows="1"
+      [placeholder]="'translate.spoken-to-signed.placeholder' | transloco"
+      [attr.aria-label]="'translate.spoken-to-signed.text' | transloco"
+      [formControl]="text"
+      [attr.maxLength]="maxTextLength"
+      [lang]="spokenLanguage"
+      enterkeyhint="enter"
+      dir="auto"
+      aria-labelledby="spoken-language-label"
+      autofocus
+      [attr.data-gramm_editor]="false" />
+
+  </ion-toolbar>
+}

@@ -1,0 +1,7 @@
+<ion-content [fullscreen]="true">
+  @if (spokenToSigned) {
+    <app-signed-language-output />
+  } @else {
+    <app-video [displayControls]="false" [displayFps]="false" />
+  }
+</ion-content>

@@ -1,0 +1,10 @@
+:host {
+  display: grid;
+  width: 100%;
+  grid-template-columns: 1fr 1fr;
+  min-height: 460px;
+
+  app-spoken-language-input {
+    border-inline-end: 1px solid rgba(255, 255, 255, 0.07);
+  }
+}

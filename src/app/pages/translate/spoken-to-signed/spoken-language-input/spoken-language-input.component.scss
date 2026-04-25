@@ -1,0 +1,65 @@
+.translation-text {
+  position: relative;
+  height: 100%;
+  padding: 28px 28px 20px;
+  display: flex;
+  flex-direction: column;
+  background: #0D1825;
+
+  .panel-label {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: rgba(0, 165, 80, 0.8);
+    margin-bottom: 16px;
+  }
+
+  .retranslate-btn {
+    position: absolute;
+    bottom: 16px;
+    right: 28px;
+    background: none;
+    border: none;
+    cursor: pointer;
+    color: rgba(0, 165, 80, 0.6);
+    display: flex;
+    align-items: center;
+    padding: 4px;
+    border-radius: 50%;
+    transition: color 0.2s;
+
+    &:hover { color: #4ADE80; }
+
+    ion-icon { font-size: 18px; }
+  }
+
+  > #suggestions {
+    position: absolute;
+    bottom: 60px;
+    left: 0;
+    right: 0;
+    padding: 0 28px;
+    font-size: 13px;
+    color: #6B8097;
+
+    ion-icon { padding: 0 4px; }
+    a { cursor: pointer; color: #4ADE80; }
+  }
+}
+
+#spoken-language-label {
+  display: none;
+}
+
+/* Mobile */
+ion-textarea#mobile {
+  margin-top: 6px;
+  margin-bottom: 6px;
+  border-radius: 16px;
+  --padding-start: 14px;
+  --padding-bottom: var(--padding-top);
+  --highlight-color: #00A550;
+  --color: #EDF2F7;
+  --background: #111E30;
+}
