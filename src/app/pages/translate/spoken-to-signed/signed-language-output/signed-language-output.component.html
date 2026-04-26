@@ -10,30 +10,20 @@
     (error)="onVideoError($event)"
     (click)="playVideoIfPaused($event)"></video>
 } @else {
-  @if (poseError) {
-    <div class="pose-error">
-      <p>Could not load translation. The server may be starting up.</p>
-      <button class="retry-btn" (click)="retry()">
-        <ion-icon name="refresh-outline" />
-        Retry
-      </button>
-    </div>
-  } @else {
-    @if (pose$ | async; as pose) {
-      @if (poseViewerSetting$ | async; as poseViewerSetting) {
-        @if (poseViewerSetting === 'pose') {
-          <app-skeleton-pose-viewer [src]="pose" />
-        } @else if (poseViewerSetting === 'person') {
-          <app-human-pose-viewer [src]="pose" />
-        } @else if (poseViewerSetting === 'avatar') {
-          <app-avatar-pose-viewer [src]="pose" />
-        }
+  @if (pose$ | async; as pose) {
+    @if (poseViewerSetting$ | async; as poseViewerSetting) {
+      @if (poseViewerSetting === 'pose') {
+        <app-skeleton-pose-viewer [src]="pose" />
+      } @else if (poseViewerSetting === 'person') {
+        <app-human-pose-viewer [src]="pose" />
+      } @else if (poseViewerSetting === 'avatar') {
+        <app-avatar-pose-viewer [src]="pose" />
       }
     }
   }
 }
 @if (pose$ | async; as pose) {
-  @if (!videoUrl && !poseError) {
+  @if (!videoUrl) {
     <div class="actions-row">
       <ion-button [disabled]="true" class="action-button" fill="solid" shape="round">
         <ion-spinner name="crescent"></ion-spinner>

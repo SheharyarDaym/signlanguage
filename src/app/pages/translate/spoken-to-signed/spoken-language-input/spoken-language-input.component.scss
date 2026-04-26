@@ -15,25 +15,6 @@
     margin-bottom: 16px;
   }
 
-  .retranslate-btn {
-    position: absolute;
-    bottom: 16px;
-    right: 28px;
-    background: none;
-    border: none;
-    cursor: pointer;
-    color: rgba(0, 165, 80, 0.6);
-    display: flex;
-    align-items: center;
-    padding: 4px;
-    border-radius: 50%;
-    transition: color 0.2s;
-
-    &:hover { color: #4ADE80; }
-
-    ion-icon { font-size: 18px; }
-  }
-
   > #suggestions {
     position: absolute;
     bottom: 60px;

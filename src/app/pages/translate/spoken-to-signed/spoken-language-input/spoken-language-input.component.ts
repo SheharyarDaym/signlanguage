@@ -1,9 +1,8 @@
 import {Component, inject, Input, OnInit} from '@angular/core';
 import {FormControl, ReactiveFormsModule} from '@angular/forms';
-import {debounce, skipWhile, takeUntil, tap} from 'rxjs/operators';
+import {debounce, distinctUntilChanged, skipWhile, takeUntil, tap} from 'rxjs/operators';
 import {interval, Observable} from 'rxjs';
 import {
-  ChangeTranslation,
   SetSpokenLanguage,
   SetSpokenLanguageText,
   SuggestAlternativeText,
@@ -15,7 +14,7 @@ import {IonButton, IonButtons, IonIcon, IonTextarea, IonToolbar} from '@ionic/an
 import {SpeechToTextComponent} from '../../../../components/speech-to-text/speech-to-text.component';
 import {TranslocoDirective, TranslocoPipe} from '@jsverse/transloco';
 import {addIcons} from 'ionicons';
-import {addOutline, refreshOutline, sparkles} from 'ionicons/icons';
+import {addOutline, sparkles} from 'ionicons/icons';
 import {AsyncPipe, DecimalPipe} from '@angular/common';
 import {TextToSpeechComponent} from '../../../../components/text-to-speech/text-to-speech.component';
 import {DesktopTextareaComponent} from './desktop-textarea/desktop-textarea.component';
@@ -60,7 +59,7 @@ export class SpokenLanguageInputComponent extends BaseComponent implements OnIni
     this.text$ = this.store.select<string>(state => state.translate.spokenLanguageText);
     this.normalizedText$ = this.store.select<string>(state => state.translate.normalizedSpokenLanguageText);
 
-    addIcons({sparkles, addOutline, refreshOutline});
+    addIcons({sparkles, addOutline});
   }
 
   ngOnInit() {
@@ -79,7 +78,8 @@ export class SpokenLanguageInputComponent extends BaseComponent implements OnIni
       .pipe(
         debounce(() => interval(300)),
         skipWhile(text => !text), // Don't run on empty text, on app launch
-        tap((text: string) => this.store.dispatch(new SetSpokenLanguageText(text))),
+        distinctUntilChanged((a, b) => a.trim() === b.trim()),
+        tap(text => this.store.dispatch(new SetSpokenLanguageText(text))),
         takeUntil(this.ngUnsubscribe)
       )
       .subscribe();
@@ -87,7 +87,8 @@ export class SpokenLanguageInputComponent extends BaseComponent implements OnIni
     this.text.valueChanges
       .pipe(
         debounce(() => interval(1000)),
-        tap(() => this.store.dispatch(new SuggestAlternativeText())),
+        distinctUntilChanged((a, b) => a.trim() === b.trim()),
+        tap(text => this.store.dispatch(new SuggestAlternativeText())),
         takeUntil(this.ngUnsubscribe)
       )
       .subscribe();
@@ -107,9 +108,5 @@ export class SpokenLanguageInputComponent extends BaseComponent implements OnIni
 
   setDetectedLanguage() {
     this.store.dispatch(new SetSpokenLanguage(this.detectedLanguage));
-  }
-
-  forceRetranslate() {
-    this.store.dispatch(ChangeTranslation);
   }
 }

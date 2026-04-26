@@ -5,7 +5,6 @@ import {DomSanitizer, SafeUrl} from '@angular/platform-browser';
 import {Store} from '@ngxs/store';
 import {takeUntil, tap} from 'rxjs/operators';
 import {
-  ChangeTranslation,
   CopySignedLanguageVideo,
   DownloadSignedLanguageVideo,
   ShareSignedLanguageVideo,
@@ -22,7 +21,7 @@ import {TranslocoPipe} from '@jsverse/transloco';
 import {AsyncPipe} from '@angular/common';
 import {MatTooltipModule} from '@angular/material/tooltip';
 import {addIcons} from 'ionicons';
-import {downloadOutline, refreshOutline, shareOutline, shareSocialOutline} from 'ionicons/icons';
+import {downloadOutline, shareOutline, shareSocialOutline} from 'ionicons/icons';
 
 @Component({
   selector: 'app-signed-language-output',
@@ -53,10 +52,6 @@ export class SignedLanguageOutputComponent extends BaseComponent implements OnIn
   safeVideoUrl: SafeUrl;
   isSharingSupported: boolean;
 
-  poseLoading = false;
-  poseError = false;
-  private poseTimeoutId: ReturnType<typeof setTimeout> | null = null;
-
   constructor() {
     super();
 
@@ -66,59 +61,19 @@ export class SignedLanguageOutputComponent extends BaseComponent implements OnIn
 
     this.isSharingSupported = Capacitor.isNativePlatform() || ('navigator' in globalThis && 'share' in navigator);
 
-    addIcons({downloadOutline, shareOutline, shareSocialOutline, refreshOutline});
+    addIcons({downloadOutline, shareOutline, shareSocialOutline});
   }
 
   ngOnInit(): void {
-    this.pose$
-      .pipe(
-        tap(url => {
-          this.clearPoseTimeout();
-          if (url) {
-            this.poseLoading = true;
-            this.poseError = false;
-            this.poseTimeoutId = setTimeout(() => {
-              if (!this.videoUrl) {
-                this.poseLoading = false;
-                this.poseError = true;
-              }
-            }, 30_000);
-          } else {
-            this.poseLoading = false;
-            this.poseError = false;
-          }
-        }),
-        takeUntil(this.ngUnsubscribe)
-      )
-      .subscribe();
-
     this.video$
       .pipe(
         tap(url => {
           this.videoUrl = url;
           this.safeVideoUrl = url ? this.domSanitizer.bypassSecurityTrustUrl(url) : null;
-          if (url) {
-            this.poseLoading = false;
-            this.poseError = false;
-            this.clearPoseTimeout();
-          }
         }),
         takeUntil(this.ngUnsubscribe)
       )
       .subscribe();
-  }
-
-  private clearPoseTimeout(): void {
-    if (this.poseTimeoutId !== null) {
-      clearTimeout(this.poseTimeoutId);
-      this.poseTimeoutId = null;
-    }
-  }
-
-  retry(): void {
-    this.poseError = false;
-    this.poseLoading = true;
-    this.store.dispatch(ChangeTranslation);
   }
 
   copyTranslation(): void {

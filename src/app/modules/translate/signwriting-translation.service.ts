@@ -1,8 +1,8 @@
 import {inject, Injectable} from '@angular/core';
-import {catchError, from, Observable, throwError} from 'rxjs';
+import {catchError, from, Observable} from 'rxjs';
 import {HttpClient} from '@angular/common/http';
 import {AssetsService} from '../../core/services/assets/assets.service';
-import {map} from 'rxjs/operators';
+import {filter, map} from 'rxjs/operators';
 import {ComlinkWorkerInterface, ModelRegistry, TranslationResponse} from '@sign-mt/browsermt';
 
 type TranslationDirection = 'spoken-to-signed' | 'signed-to-spoken';
@@ -128,12 +128,8 @@ export class SignWritingTranslationService {
 
     return offlineSpecific().pipe(
       catchError(offlineGeneric),
-      catchError(err => {
-        if (!('navigator' in globalThis) || navigator.onLine) {
-          return online();
-        }
-        return throwError(() => err);
-      })
+      filter(() => !('navigator' in globalThis) || navigator.onLine),
+      catchError(online)
     );
   }
 
